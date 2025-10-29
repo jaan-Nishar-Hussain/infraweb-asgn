@@ -1,0 +1,8 @@
+{
+  "network": "sepolia",
+  "deployer": "0x13E75682380D3c6994B0a939d5564258d19A8477",
+  "token": "0xb2889A97783909057722aADb4270Ae1126Bc217f",
+  "staking": "0x162cbf1A198688Fe979E84a42C31Cd53760efB2A",
+  "funded": "100000000000000000000000",
+  "timestamp": 1761738470
+}

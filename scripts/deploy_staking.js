@@ -1,4 +1,6 @@
-const { ethers } = require("hardhat");
+const { ethers, network } = require("hardhat");
+const fs = require("fs");
+const path = require("path");
 
 async function main() {
   const [deployer] = await ethers.getSigners();
@@ -19,6 +21,25 @@ async function main() {
   const fund = ethers.parseEther("100000");
   await (await mock.transfer(await staking.getAddress(), fund)).wait();
   console.log("Funded staking with:", fund.toString(), "tokens");
+
+  // write addresses to deployments/<network>.json
+  try {
+    const outDir = path.join(__dirname, "..", "deployments");
+    if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
+    const outPath = path.join(outDir, `${network.name}.json`);
+    const data = {
+      network: network.name,
+      deployer: deployer.address,
+      token: await mock.getAddress(),
+      staking: await staking.getAddress(),
+      funded: fund.toString(),
+      timestamp: Math.floor(Date.now() / 1000),
+    };
+    fs.writeFileSync(outPath, JSON.stringify(data, null, 2));
+    console.log("Saved:", outPath);
+  } catch (e) {
+    console.warn("Could not save deployments file:", e.message || e);
+  }
 }
 
 main().catch((e) => {
